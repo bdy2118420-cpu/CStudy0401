@@ -16,21 +16,28 @@ int SDL_main(int argc, char* argv[])
 	int Y = 100;
 	SDL_Event Event;
 	SDL_Rect MyRect;
-
+	int count = 0;
 	while (true)
 	{
 		SDL_SetRenderDrawColor(MyRender, 255, 255, 255, 255);
-		SDL_RenderClear(MyRender);
 
-		SDL_SetRenderDrawColor(MyRender, 255, 255, 0, 255);
-		MyRect = { X, Y, 100, 100 };
+
+		if (count == 20)
+		{
+			SDL_RenderClear(MyRender);
+			count = 0;
+		}
+	
+		SDL_SetRenderDrawColor(MyRender, 255, 10, 100, 255);
+		MyRect = { X, Y, 50, 50 };
 		SDL_RenderFillRect(MyRender, &MyRect);
 
 		SDL_PollEvent(&Event);
 		
+
 		if (Event.type == SDL_KEYDOWN)
 		{
-
+			count++;
 			if (Event.key.keysym.sym == SDLK_w)
 			{
 				Y--;
